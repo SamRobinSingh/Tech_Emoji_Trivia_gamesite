@@ -1,0 +1,98 @@
+/* General Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* --- INTRO ANIMATION STYLES --- */
+#intro-animation {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #111; color: white; display: flex; justify-content: center;
+    align-items: center; z-index: 100;
+}
+.scene {
+    position: absolute; width: 100%; height: 100%; display: flex;
+    justify-content: center; align-items: center; flex-direction: column;
+    opacity: 0; /* All scenes start hidden */
+    transition: opacity 0.5s ease-in-out; /* Smooth fade between scenes */
+}
+.scene.active {
+    opacity: 1; /* JS will add this class to show the current scene */
+}
+
+/* Scene 1: Terminal */
+.terminal-text { font-family: 'Courier New', Courier, monospace; font-size: 1.5em; margin: 5px; white-space: nowrap; overflow: hidden; width: 0; }
+#scene1.active #line1 { animation: typing 3s steps(30, end) 0.5s forwards; }
+#scene1.active #line2 { animation: typing 3s steps(26, end) 3.5s forwards; }
+.caret { animation: blink-caret 0.75s step-end infinite; }
+
+/* Scene 2: Team Reveal */
+#scene2 { flex-direction: row; }
+#scene2 .team-reveal, #scene2 .vs-text { opacity: 0; }
+#scene2.active .team-reveal { animation: fadeIn 1.5s forwards 0.5s; }
+#scene2.active .vs-text { animation: zoomIn 1s forwards 1s; }
+.team-logo { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 10px; }
+.team-logo.blue { background: #007bff; box-shadow: 0 0 25px #007bff; }
+.team-logo.red { background: #dc3545; box-shadow: 0 0 25px #dc3545; }
+.vs-text { font-size: 4em; font-weight: bold; margin: 0 40px; }
+
+/* Video Scene Styling */
+#intro-video { width: 80%; max-width: 600px; height: auto; }
+
+/* Scene 3: Title */
+.title-word { font-size: 6em; font-weight: bold; opacity: 0; position: relative; }
+#scene3.active #title-tech { animation: zoomIn 1.5s forwards 0.5s; }
+#scene3.active #title-emoji { animation: slideInLeft 1.5s forwards 1s; }
+#scene3.active #title-trivia { animation: slideInRight 1.5s forwards 1s; }
+.floating-emojis { position: absolute; width: 100%; height: 100%; }
+.floating-emojis span { position: absolute; font-size: 3em; opacity: 0; }
+#scene3.active .floating-emojis span { animation: float 10s infinite, fadeIn 1s forwards 2s; }
+.floating-emojis span:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s, 2s; }
+.floating-emojis span:nth-child(2) { top: 30%; right: 20%; animation-delay: 2s, 2s; }
+.floating-emojis span:nth-child(3) { bottom: 25%; left: 30%; animation-delay: 4s, 2s; }
+.floating-emojis span:nth-child(4) { bottom: 40%; right: 10%; animation-delay: 6s, 2s; }
+
+/* Scene 4: Get Ready */
+#scene4.active h2 { font-size: 4em; opacity: 0; animation: pulse 2s infinite, fadeIn 1s forwards 0.5s; }
+
+/* --- Keyframes & Main Game Styles --- */
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink-caret { from, to { border-color: transparent; } 50% { border-right: 0.15em solid orange; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoomIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes slideInLeft { from { transform: translateX(-100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+.game-container { width: 90%; max-width: 800px; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+.hidden { display: none !important; }
+h1 { color: #007bff; }
+#scoreboard { display: flex; justify-content: space-around; margin-bottom: 20px; }
+.team-score h2 { margin: 0; font-size: 1.2em; }
+.team-score p { margin: 0; font-size: 2em; font-weight: bold; color: #28a745; }
+#question-box { border: 2px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; min-height: 50px; display: flex; justify-content: center; align-items: center; transition: background-color 0.3s, border-color 0.3s; }
+#question-box.correct { background-color: #e9f7ef; border-color: #28a745; color: #155724; }
+#question-box.incorrect { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+#emoji-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+.emoji { font-size: 2.5em; cursor: pointer; transition: transform 0.2s; }
+.emoji:hover { transform: scale(1.2); }
+.emoji.disabled { pointer-events: none; opacity: 0.5; }
+#award-points-controls button { padding: 10px 20px; font-size: 1em; margin: 5px; border: none; border-radius: 5px; cursor: pointer; background-color: #007bff; color: white; }
+#award-points-controls button:hover { background-color: #0056b3; }
+#game-over { text-align: center; }
+#game-over h2 { font-size: 2em; color: #dc3545; }
+#game-over button { padding: 10px 20px; font-size: 1em; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+#celebration-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 200; display: flex; justify-content: center; align-items: center; pointer-events: none; overflow: hidden; }
+#celebration-text { font-size: 5em; font-weight: bold; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); animation: celebration-text-anim 2.5s ease-out forwards; }
+#celebration-text.team1-color { color: #007bff; }
+#celebration-text.team2-color { color: #dc3545; }
+.confetti { position: absolute; width: 10px; height: 10px; background-color: #f00; top: 50%; left: 50%; opacity: 0; animation: confetti-burst 2.5s ease-out forwards; }
+@keyframes celebration-text-anim { 0%, 100% { opacity: 0; transform: scale(0.5); } 10%, 80% { opacity: 1; transform: scale(1.2); } }
+@keyframes confetti-burst { 0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--x-end), var(--y-end)) rotate(var(--rotate-end)); opacity: 0; } }

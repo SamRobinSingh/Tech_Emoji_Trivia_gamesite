@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Emoji Trivia Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-animation">
+        <div class="scene" id="scene1">
+            <p class="terminal-text" id="line1">INITIALIZING TRIVIA PROTOCOL<span class="caret">_</span></p>
+            <p class="terminal-text" id="line2">LOADING EMOJI DATABASE<span class="caret">_</span></p>
+        </div>
+        <div class="scene" id="scene2">
+            <div class="team-reveal" id="team1-reveal">
+                <div class="team-logo blue"></div>
+                <h2>TEAM 1</h2>
+            </div>
+            <div class="vs-text">VS</div>
+            <div class="team-reveal" id="team2-reveal">
+                <div class="team-logo red"></div>
+                <h2>TEAM 2</h2>
+            </div>
+        </div>
+        
+        <div class="scene" id="scene-video">
+            <video id="intro-video" src="Tech_Emoji_Trivia_Video_Ready.mp4" muted playsinline></video>
+        </div>
+
+        <div class="scene" id="scene3">
+            <h1 class="title-word" id="title-tech">TECH</h1>
+            <h1 class="title-word" id="title-emoji">EMOJI</h1>
+            <h1 class="title-word" id="title-trivia">TRIVIA</h1>
+            <div class="floating-emojis">
+                <span>🤖</span><span>🧠</span><span>🚀</span><span>🎮</span>
+            </div>
+        </div>
+        <div class="scene" id="scene4">
+            <h2>GET READY!</h2>
+        </div>
+    </div>
+
+    <div class="game-container hidden">
+        <h1>Tech Emoji Trivia</h1>
+        <div id="scoreboard">
+            <div class="team-score">
+                <h2>Team 1</h2>
+                <p id="score-team1">0</p>
+            </div>
+            <div class="team-score">
+                <h2>Team 2</h2>
+                <p id="score-team2">0</p>
+            </div>
+        </div>
+        <div id="question-box">
+            <p id="question-text">Loading question...</p>
+        </div>
+        <div id="emoji-container"></div>
+        <div id="award-points-controls" class="hidden">
+            <p>Who answered correctly?</p>
+            <button onclick="awardPoint(1)">Award to Team 1</button>
+            <button onclick="awardPoint(2)">Award to Team 2</button>
+        </div>
+        <div id="game-over" class="hidden">
+            <h2>Game Over!</h2>
+            <p id="final-score"></p>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+
+    <div id="celebration-overlay" class="hidden">
+        <h2 id="celebration-text"></h2>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
